@@ -1,0 +1,125 @@
+\documentclass[fleqn,11pt]{SelfArx} % Document font size and equations flushed left
+
+\usepackage[english]{babel} % Specify a different language here - english by default
+
+%----------------------------------------------------------------------------------------
+%	COLORS
+%----------------------------------------------------------------------------------------
+
+\definecolor{color1}{RGB}{0,0,90} % Color of the article title and sections
+\definecolor{color2}{RGB}{0,20,20} % Color of the boxes behind the abstract and headings
+
+%----------------------------------------------------------------------------------------
+%	HYPERLINKS
+
+%----------------------------------------------------------------------------------------
+
+\usepackage{hyperref} % Required for hyperlinks
+
+\hypersetup{
+	hidelinks,
+	colorlinks,
+	breaklinks=true,
+	urlcolor=blue,
+	citecolor=color1,
+	linkcolor=color1, %if you don't like links to be in blue, change it to 'color1'
+	bookmarksopen=false,
+	pdftitle={Title},
+	pdfauthor={Author},
+}
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE INFORMATION
+%----------------------------------------------------------------------------------------
+
+\JournalInfo{SESA2022 Aerodynamics} % Edit as applicable
+\Archive{University of Southampton}  
+
+\PaperTitle{Laboratory Report} % Article title. Feel free to edit this.
+
+\Authors{Nicholas Sexton (ns4n25)\qquad37350129} % Edit author name and student number
+
+
+\Keywords{Lorem --- ipsum --- dolor} % Edit 3 keywords you think are related to this report
+\newcommand{\keywordname}{Keywords} % Defines the keywords heading name
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT
+%----------------------------------------------------------------------------------------
+
+\Abstract{% Edit this section here. You can comment a line using % sign. 
+	\lipsum[1-2]
+}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle % Output the title and abstract box
+
+\tableofcontents % Output the contents section - Optional. If you do not have space, feel free to comment this line out.
+ 
+%----------------------------------------------------------------------------------------
+%	ARTICLE CONTENTS
+%----------------------------------------------------------------------------------------
+
+\section{Introduction} % The \section*{} command stops section numbering
+\label{sec:intro} % labels are helpful when you want to refer to this section in a different section
+ 
+\lipsum[1]
+%------------------------------------------------
+
+\section{Methods}
+\label{sec:methods}
+
+\lipsum[3][2]
+
+\subsection{CFD}
+\label{sec:cfdmethods} 
+
+\lipsum[6]
+
+
+\subsection{Experiments}
+ \label{sec:expmethods} 
+ \lipsum[7-9]
+\subsubsection{Boundary layer lab} \lipsum[4][7]
+
+\subsubsection{Airfoil lab} \lipsum[3][8]
+
+\subsubsection{Finite wing  lab} \lipsum[4][1]
+
+ \section{Results and Discussions}
+ \label{sec:results}
+ \lipsum[9][2]
+ 
+ \subsection{Boundary Layer lab}
+ \lipsum[9]
+ \subsection{Airfoil lab}
+  \label{sec:al}
+
+  \lipsum[10]
+
+ \subsection{Finite  wing lab}
+  \label{sec:fw}
+
+  \lipsum[11]
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+\lipsum[13][9]
+
+ \bibliographystyle{unsrt}
+ \bibliography{main_bib.bib}
+ 
+%%----------------------------------------------------------------------------------------
+%%	REFERENCE LIST
+%%----------------------------------------------------------------------------------------
+%
+%\phantomsection
+
+%
+%%----------------------------------------------------------------------------------------
+
+\end{document}
