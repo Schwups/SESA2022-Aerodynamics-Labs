@@ -35,7 +35,7 @@
 \JournalInfo{SESA2022 Aerodynamics} % Edit as applicable
 \Archive{University of Southampton}  
 
-\PaperTitle{Laboratory Report} % Article title. Feel free to edit this.
+\PaperTitle{SESA2022 Laboratory Report} % Article title. Feel free to edit this.
 
 \Authors{Nicholas Sexton (ns4n25)\qquad37350129} % Edit author name and student number
 
@@ -65,8 +65,7 @@
 
 \section{Introduction} % The \section*{} command stops section numbering
 \label{sec:intro} % labels are helpful when you want to refer to this section in a different section
- 
-\lipsum[1]
+
 %------------------------------------------------
 
 \section{Methods}
@@ -89,19 +88,68 @@
 
 \subsubsection{Finite wing  lab} \lipsum[4][1]
 
- \section{Results and Discussions}
- \label{sec:results}
- \lipsum[9][2]
- 
- \subsection{Boundary Layer lab}
- \lipsum[9]
- \subsection{Airfoil lab}
-  \label{sec:al}
+\section{Results and Discussions}
+\label{sec:results}
+\lipsum[9][2]
+
+\subsection{Boundary Layer lab}
+\label{sec:bl}
+	\lipsum[1][1]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{../Out/CfVsRe.pdf}
+		\caption{Plots of Experimental and Theoretical values of Skin Friction Coefficients}
+		\label{fig:Cf_Re}
+	\end{figure}
+
+\subsection{Airfoil lab}
+\label{sec:al}
+	\lipsum[1][2]
+  \begin{figure}[H]
+	\centering 
+	\begin{minipage}[c]{0.90\textwidth}	
+		\includegraphics[width=\linewidth]{../Out/cp_plots.pdf}
+		\centering
+		\caption{\centering Plots of Experimental and CFD pressure coefficients for various angles of attack}
+		\label{fig:Cp_vs_xc_vs_AoA}
+	\end{minipage}
+	\hfil
+	\begin{minipage}{0.01\textwidth}
+		\centering
+        \label{tab:run_summary}
+        \small
+		\resizebox{\linewidth}{!}{
+        \begin{tabular}{cccc}
+				\toprule
+				\textbf{AoA ($^\circ$)} & \textbf{Experimental $C_l$} & \textbf{CFD $C_l$}& \% error \\
+				\midrule
+					-4.0 & -0.3443 & -0.5124 & 32.81 \\
+					0.0 & 0.0094 & 0.0000 & -inf \\
+					4.0 & 0.3620 & 0.5125 & 29.37 \\
+					14.0 & 1.0595 & 1.7772 & 40.38 \\
+				\bottomrule
+			\end{tabular}
+		}
+		\captionof{table}{\centering$C_l$ values for different angles of attack}
+	\end{minipage}
+	\end{figure}
 
   \lipsum[10]
 
  \subsection{Finite  wing lab}
   \label{sec:fw}
+  	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{../Out/CLalpha.pdf}
+		\caption{Plots of Experimental and CFD Lift Curves}
+		\label{fig:CLalpha}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{../Out/CLCD.pdf}
+		\caption{Plots of Experimental and CFD Drag Polars}
+		\label{fig:CLCD}
+	\end{figure}
 
   \lipsum[11]
 
@@ -121,5 +169,7 @@
 
 %
 %%----------------------------------------------------------------------------------------
-
+\label{lastbodypage}
+\appendix
+\includepdf[pages=-]{GenAI_Declaration_Form_labreport.pdf}
 \end{document}

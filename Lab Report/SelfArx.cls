@@ -96,7 +96,7 @@
 % Headers
 \lhead{}
 \chead{}
-\rhead{\small\sffamily\bfseries\@PaperTitle\ --- \thepage/\pageref{LastPage}}
+\rhead{\small\sffamily\bfseries\@PaperTitle\ --- \thepage/\pageref{lastbodypage}}
 
 % Footers
 \lfoot{}
@@ -273,3 +273,5 @@
 }
 
 \usepackage{lipsum}
+\usepackage{float}
+\usepackage{pdfpages}
