@@ -9,6 +9,11 @@
 \definecolor{color1}{RGB}{0,0,90} % Color of the article title and sections
 \definecolor{color2}{RGB}{0,20,20} % Color of the boxes behind the abstract and headings
 
+\newcommand{\reporttitle}{SESA2022 Laboratory Report}
+\newcommand{\reportauthorname}{Nicholas Sexton}
+\newcommand{\reportauthoremail}{ns4n25}
+\newcommand{\reportauthorid}{37350129}
+
 %----------------------------------------------------------------------------------------
 %	HYPERLINKS
 
@@ -24,8 +29,8 @@
 	citecolor=color1,
 	linkcolor=color1, %if you don't like links to be in blue, change it to 'color1'
 	bookmarksopen=false,
-	pdftitle={Title},
-	pdfauthor={Author},
+	pdftitle={\reporttitle},
+	pdfauthor={\reportauthorname},
 }
 
 %----------------------------------------------------------------------------------------
@@ -35,9 +40,8 @@
 \JournalInfo{SESA2022 Aerodynamics} % Edit as applicable
 \Archive{University of Southampton}  
 
-\PaperTitle{SESA2022 Laboratory Report} % Article title. Feel free to edit this.
-
-\Authors{Nicholas Sexton (ns4n25)\qquad37350129} % Edit author name and student number
+\PaperTitle{\reporttitle} % Article title. Feel free to edit this.
+\Authors{\reportauthorname (\reportauthoremail) \qquad \reportauthorid} % Edit author name and student number
 
 
 \Keywords{Lorem --- ipsum --- dolor} % Edit 3 keywords you think are related to this report
@@ -63,48 +67,160 @@
 %	ARTICLE CONTENTS
 %----------------------------------------------------------------------------------------
 
-\section{Introduction} % The \section*{} command stops section numbering
-\label{sec:intro} % labels are helpful when you want to refer to this section in a different section
+\section{Introduction}
+\label{sec:intro}
 
-%------------------------------------------------
+	Aerofoils are encountered in many engineering applications across a wide variety of situations, from aeroplane wings to wind turbine blades. 
+	Understanding how the performance of an aerofoil varies under different conditions is crucial for the efficient design of lifting surfaces.
+
+	Traditionally, aerodynamic testing is done with scale-models inside large wind tunnels using high precision data collection methods, such as the R.J Mitchell Wind Tunnel located at the University of Southampton~\cite{rjmitchell_windtunnel}. This approach is still widely used in the modern day, however the manufacture of accurate scale-models and the usage of wind tunnel facilities can become a significant expense in terms of budget and human work hours.
+	Due to this, numerical estimates, Computational Fluid Dynamics (CFD) modeling and small-scale testing provide a cheaper and faster alternative for the prediction of aerodynamic performance under different conditions.
+
+	This report aims to use simple, bench top experiments to predict the lift and drag experienced by NACA0020 aerofoils under different flow conditions and angles of attack, in addition to CFD modeling and a traditional wind tunnel test to verify the accuracy of the experimental predictions and evaluate the viability of this method for aerodynamic surface design.
+
+	The experimental details are described in Section~\ref{sec:methods}, with the results being discussed in Section~\ref{sec:results}, and final conclusions drawn in Section~\ref{sec:conclusions}.
+
+	%This report investigates how computational modeling and small scale testing can be used to predict the performance of a NACA0020 aerofoil under different wind speeds and angles of attack, and compares how well the predictions match up with a finite wing model tested in a full-scale wind tunnel.
 
 \section{Methods}
 \label{sec:methods}
+	In this study, the aerodynamic performance of NACA0020 aerofoils is predicted using experimental and numerical methods. Small scale wind tunnel testing is carried out to investigate the pressure distribution over inclined aerofoil sections and the thickness of boundary layers over a plate, with numerical methods and CFD tools used to make idealised models of the theoretical results. This information is then compared with data obtained from a large scale finite half wing test to determine any deviations between the theory and observed behaviour.
+\subsection{CFD}\label{sec:cfdmethods} 
+	To provide a baseline for comparison and verification, CFD tools are used to provide idealised data sets and trend lines.
 
-\lipsum[3][2]
+	The first tool used in this study is XFOIL~\cite{xfoil}, which uses inviscid panel methods and viscous boundary layer calculations to generate pressure distributions over aerofoils at various and angles of attack.
+	To generate the Required geometry, Airfoil Tools~\cite{airfoiltools} was used to obtain a coordinates file for a NACA0020 aerofoil with 200 points, a cosine distribution and a closed trailing edge.
+	This file was read into XFOIL, with the paneling parameters set to 160 nodes and a Panel bunching parameter of 1.000.
+	The viscous Reynolds number was set to 100k to match the following Aerofoil lab and a sequential analysis was run to generate pressure distributions for all required angles of attack.
 
-\subsection{CFD}
-\label{sec:cfdmethods} 
+	In addition to XFOIL, XFLR5~\cite{xflr5} was used to generate data to compare with the final finite wing test. XFLR5 uses XFOIL data to create an overall pressure distribution across a 3d geometry, which is then combined with Prandtl's lifting-line theory to model downwash and induced drag.
+	XFLR5's XFOIL Direct Analysis module was used with a NACA0020 aerofoil profile to generate a sequential analysis of pressure distribution over the aerofoil from angles between -5 and 25 degrees with increments of 0.5, and was repeated twice at Reynolds numbers of 300k and 600k for comparison to the finite wing lab.
+	The Wing and Plane Design module was then used to generate a 3d rectangular wing of NACA0020 cross-section, span of 1.11m and chord length of 0.4m to match the experimental model from the finite wing lab.
+	The 3d geometry and pressure distributions are finally used for a final sequential analysis over the same AoA range to obtain lift curve slopes and drag polars for each Reynolds number.
 
-\lipsum[6]
-
+	All of the data obtained using XFOIL and XFLR5 was imported into Python for analysis and comparison with experimental data.
 
 \subsection{Experiments}
- \label{sec:expmethods} 
- \lipsum[7-9]
-\subsubsection{Boundary layer lab} \lipsum[4][7]
+\label{sec:expmethods} 
+\subsubsection{Aerofoil lab}
+	\label{sec:aflab}
+	In order to calculate estimates for the lift coefficient of a NACA0020 wing at different angles of attack, an experiment was carried out to measure the pressure distribution over the surface of a scale model in a wind bench.
 
-\subsubsection{Airfoil lab} \lipsum[3][8]
+	The experiment was conducted using a TecQuipment AF10 Modular Air Flow Bench~\cite{tecquipmentaf10}, along with a AF18 Tapped Aerofoil module, and an AF10a multi-tube manometer. The aerofoil used for the analysis is a NACA0020 profile with a chord of 63mm and a maximum thickness of approximately 12.6mm, and has 12 pressure taps spaced out over its surface, as shown in Figure~\ref{fig:PressureTaps}. The manometer is connected to each pressure tap as well as a stagnation tube and a free stream pressure tap within the flow bench.
 
-\subsubsection{Finite wing  lab} \lipsum[4][1]
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{../Out/PressureTaps.pdf}
+		\caption{Plots of pressure tap locations on NACA0020 aerofoil, generated with Python code}
+		\label{fig:PressureTaps}
+	\end{figure}
+
+	To carry out the experiment, the free stream velocity of the flow bench was set to 25 ms$^{-1}$, giving an approximate Reynolds number over the aerofoil of 100k. This was done using the manometer readings for static and stagnation pressures, with the desired height difference is given by Equation~\ref{eq:heightdiff} Where $h_0$ is the total pressure manometer reading and $h_s$ the static pressure reading in mm, $\phi$ the manometer inclination, $\rho$ the ambient air density (1.204)~\cite{properties_air} and $\rho_{water}$ standard water density (1000) in kgm$^3$, $g_0$ standard gravity (9.81 ms$^{-2}$), and $U$ the flow speed (ms$^{-1}$). This equation is derived from the assumptions that the flow is irrotational and inviscid, allowing the use of Bernoulli's principle (Equation~\ref{eq:bernoulli}) across the entire flow region, where $P_0$ is the total pressure and $P_s$ the static pressure.
+	\begin{equation}
+		\frac{h_0 - h_s}{1000} = \frac{1}{2} \frac{\rho}{\rho_{water}} \frac{1}{g_0 \cos(\phi)} U^2
+		\label{eq:heightdiff}
+	\end{equation}
+	\begin{equation}
+		P_0 - P_s = \frac{1}{2} \rho U^2
+		\label{eq:bernoulli}
+	\end{equation}
+
+	Once the free stream velocity was set, the aerofoil was set to the desired angle of attack using the dial and gauge on the front of the test section, then the pressure data for all 12 taps, as well as the free stream pressure tap and stagnation tube pressures, were manually recorded from visual readings of the manometer tubes.
+	This was then repeated for 3 total angles for each of the 7 groups, providing 21 total data sets between -4$^\circ$ and 16$^\circ$ in increments of 4$^\circ$, as well as at 14$^\circ$ to provide more data resolution in the expected stall region.
+
+	Obtaining the data from the manometer visually leads to some measurement uncertainty due to the meniscus and parallax effects, as well as residual fluid and ink stains clouding the manometer tubes. 
+	Furthermore at high angles of attack, turbulence was observed in the pressure readings, so a time average was estimated from observation of the fluid level over time.
+
+	After all the pressure data was collected, the values were converted to non-dimensional coefficients using Equation~\ref{eq:cp} to make comparisons with other data collected under differing conditions possible. 
+	These non-dimensional coefficients were further converted into normal and tangential force coefficients through integrating the pressure coefficients over the surface of the aerofoil using Equation~\ref{eq:CNCT}.
+	As lift and drag are defined in terms of the free stream flow, the force coefficients are rotated from their body axes to wind axes using Equation~\ref{eq:CLCDP}, to obtain final values for the 2D lift and pressure drag coefficients.
+
+	\begin{equation}
+		C_{p}=\frac{p_{s}-p_{\infty}}{\frac{1}{2}\rho u_{\infty}^2}=\frac{p_{s}-p_{\infty}}{p_{0}-p_{\infty}} = \frac{h_{s}-h_{\infty}}{h_{0}-h_{\infty}}
+		\label{eq:cp}
+	\end{equation}
+	\begin{equation}
+		C_{N} = \int_{0}^{1} (C_{p,l} - C_{p,u}) \cdot d\left(\frac{x}{c}\right) \quad \text{and} \quad C_{T} =\int_{0}^{1} (C_{p,u} \cdot \frac{dy_{u}}{dx} - C_{p,l} \cdot \frac{dy_{l}}{dx}) \cdot d\left(\frac{x}{c}\right)
+		\label{eq:CNCT}
+	\end{equation}
+	\begin{equation}
+		c_{l} = C_{N}\cos(\alpha)-C_{T}\sin(\alpha) \quad \text{and} \quad c_{d} = C_{N}\sin(\alpha)+C_{T}\cos(\alpha)
+		\label{eq:CLCDP}
+	\end{equation}
+
+	These $c_l$ values are further used to obtain a value for the experimental lift curve slope using the relationship in Equation~\ref{eq:liftcurveslope}.
+	\begin{equation}
+		c_{l,\alpha} = \frac{dc_l}{d\alpha}
+		\label{eq:liftcurveslope}
+	\end{equation}
+	
+\subsubsection{Boundary layer lab}
+	To collect the data necessary to estimate the skin friction drag over the surface of an aerofoil, a flat plate boundary layer thickness experiment was performed with the goal of obtaining the estimated momentum thickness and thus friction drag observed at different Reynolds numbers.
+
+	The experiment was conducted using the same AF10 airflow bench~\cite{tecquipmentaf10} as the Aerofoil lab~\ref{sec:aflab} with an AF14 Boundary Layer module attached, as well as an AF10a manometer for pressure readings.
+	The AF14 module was set up such that the moving pitot tube is on the smooth side of the plate and is 265 mm from the leading edge, with the manometer attached to the traversable pitot tube and a static pressure tap located within the wind tunnel.
+
+	To perform the experiment, the pitot tube was positioned using the micrometer to be just touching the wall to determine the calibration offset. The pitot tube was moved far from the plate ($>$15 mm) and the wind bench turned on with the desired fraction of maximum flow speed selected using the flow control valve mounted on the bench.
+	At this far distance, the manometer was used to take visual readings of the static and total pressures, to obtain baseline free stream static and total pressures.
+	After these initial readings were taken, the pitot tube was positioned 10mm from the plate to begin the experiment.
+	The manometer reading for the total pressure observed by the pitot tube is recorded at 1mm intervals from 10mm to 2mm distance from the plates surface. 
+	After this, the pitot tube was moved to 1.8mm from the plate, and the interval was reduced to 0.4mm to gain a higher resolution within the lower section of the boundary layer, with measurements taken to 0.2mm from the plate.
+	This experiment was repeated at a different flow speed for a total of two speeds for each of the seven groups yielding 14 different data sets split across 7 total target flow speeds.
+
+	As discussed in the Aerofoil experiment section~\ref{sec:aflab}, the manual reading of fluid locations from the manometer introduces experimental uncertainty.
+	Additionally, the flow speed being set to the desired fraction using an ungraduated lever leads to a large uncertainty of the exact percentage of max flow speed used in each experiment.
+
+	Once all required data was collected, the total pressures measured at each distance are converted into flow velocity using a rearranged form of Equation~\ref{eq:heightdiff} shown by Equation~\ref{eq:flowvel}, with the value taken far from the plate being used as the free stream velocity ($U_{\infty}$).
+	These velocity values are interpolated to find the distance from the wall that the velocity reaches 99\% of $U_{\infty}$ to obtain the boundary layer thicknesses ($\delta_{99}$).
+	Due to viscous friction within the boundary layer a momentum deficit between the inviscid theoretical and real flows is generated, this is quantified by the momentum thickness ($\theta$) of the boundary layer, and is calculated using Equation~\ref{eq:momt}.
+	This momentum thickness is then used to find a non-dimensional skin friction coefficient using Equation~\ref{eq:Cf}, which is derived from the law of conservation of momentum.
+
+	\begin{equation}
+		U = \sqrt{\frac{2 (h_0 - h_s) \rho_{water} g_0 \cos(\phi)}{1000 \rho}}
+		\label{eq:flowvel}
+	\end{equation}
+	\begin{equation}
+		\theta = \int_{0}^{\delta_{99}} \left(\frac{U}{U_e}\right)\left(1 - \frac{U}{U_e}\right) dy
+		\label{eq:momt}
+	\end{equation}
+	\begin{equation}
+		C_f = \frac{2\theta(x=L)}{L} 
+		\label{eq:Cf}
+	\end{equation}
+
+	Finally, the free stream velocity values are non-dimensionalised into Reynolds numbers using Equation~\ref{eq:reynolds}, where $x$ is the plate length (m) and $\nu$ is the kinematic viscosity of air at ambient temperature and pressure, $1.5\times10^{-5} \text{m}^2\text{s}^{-1}$ at $20^\circ\text{C}$~\cite{properties_air}. This is done to allow for estimation of the skin friction drag coefficient at different Reynolds numbers than tested in this experiment.
+
+	\begin{equation}
+		Re_x = \frac{Ux}{\nu}
+		\label{eq:reynolds}
+	\end{equation}
+
+\subsubsection{Finite wing lab}
+	To obtain an experimental data set to evaluate the accuracy of the predictions from the CFD simulations and small scale tests, a final experiment was performed in a large-scale wind tunnel using a half-span finite-wing model. 
+
+	This experiment was conducted using the R.J. Mitchell Wind Tunnel facility at Southampton University~\cite{rjmitchell_windtunnel}, with the model used in the test being a 3D printed half wing, with a NACA0020 profile, a chord length of 0.4 m and a half span of 1.11 m, these values are then used to obtain an empirical estimate for the Oswald efficiency factor ($e$) of 0.883.
+	The wing was mounted vertically from the Nutem 6-component overhead balance in 'CAR setup' orientation.
+	To perform the experiment, the balance was set to a yaw angle of 0$^\circ$, and the free stream velocity set to 11.45 ms$^{-1}$ to provide an approximate Reynolds number over the wing of 300k.
+	Using the overhead balance, direct measurements for Lift, Drag, and Side force were collected at a frequency of 1KHz for 30 seconds. Once the data was collected, the yaw angle was set to 4$^\circ$ and the data collection was completed sequentially every -2$^\circ$ down to a yaw angle of -20$^\circ$, with a final data set collected at -25$^\circ$ to ensure stall behaviour was represented in the data.
+	This entire procedure was then repeated with a free stream velocity of 22.93 ms$^{-1}$ for an approximate Reynolds number of 600k.
+
+	Due to the vertical mounting of the wing model, the axes must be converted from the balance axes to geometric axes, with the Side force becoming Normal to the wing, and the Drag force Tangential, the balance Lift axis is not required for this analysis.
+	The normal and tangential forces are then rotated to wind axes values of lift and drag using Equation~\ref{eq:LDrotate}, similarly to the Aerofoil lab~\ref{sec:aflab}.
+	Finally these forces are non-dimensionalised into coefficients using Equation~\ref{eq:Coefficients} for comparison with the CFD simulations and small-scale test data.
+
+	\begin{equation}
+		L = N\cos(\alpha)-T\sin(\alpha) \quad \text{and} \quad D = N\sin(\alpha)+T\cos(\alpha)
+		\label{eq:LDrotate}
+	\end{equation}
+	\begin{equation}
+		C_L = \frac{2L}{\rho U_{\infty}^2 S} \quad \text{and} \quad C_D = \frac{2D}{\rho U_{\infty}^2 S}
+		\label{eq:Coefficients}
+	\end{equation}
 
 \section{Results and Discussions}
 \label{sec:results}
-\lipsum[9][2]
-
-\subsection{Boundary Layer lab}
-\label{sec:bl}
-	\lipsum[1][1]
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\linewidth]{../Out/CfVsRe.pdf}
-		\caption{Plots of Experimental and Theoretical values of Skin Friction Coefficients}
-		\label{fig:Cf_Re}
-	\end{figure}
-
-\subsection{Airfoil lab}
+\subsection{Aerofoil lab}
 \label{sec:al}
-	\lipsum[1][2]
   \begin{figure}[H]
 	\centering 
 	\begin{minipage}[c]{0.90\textwidth}	
@@ -134,29 +250,35 @@
 	\end{minipage}
 	\end{figure}
 
-  \lipsum[10]
+\subsection{Boundary Layer lab}
+\label{sec:bl}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{../Out/CfVsRe.pdf}
+		\caption{Plots of Experimental and Theoretical values of Skin Friction Coefficients}
+		\label{fig:Cf_Re}
+	\end{figure}
+
 
  \subsection{Finite  wing lab}
   \label{sec:fw}
   	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\linewidth]{../Out/CLalpha.pdf}
-		\caption{Plots of Experimental and CFD Lift Curves}
-		\label{fig:CLalpha}
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=1\linewidth]{../Out/CLalpha.pdf}
+			\caption{Plots of Experimental and CFD Lift Curves}
+			\label{fig:CLalpha}
+		\end{minipage}
+		\hfil
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=1\linewidth]{../Out/CLCD.pdf}
+			\caption{Plots of Experimental and CFD Drag Polars}
+			\label{fig:CLCD}
+		\end{minipage}
 	\end{figure}
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\linewidth]{../Out/CLCD.pdf}
-		\caption{Plots of Experimental and CFD Drag Polars}
-		\label{fig:CLCD}
-	\end{figure}
-
-  \lipsum[11]
-
 \section{Conclusions}
 \label{sec:conclusions}
-
-\lipsum[13][9]
 
  \bibliographystyle{unsrt}
  \bibliography{main_bib.bib}
