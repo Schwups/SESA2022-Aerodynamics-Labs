@@ -277,3 +277,4 @@
 \usepackage{lipsum}
 \usepackage{float}
 \usepackage{pdfpages}
+\usepackage{microtype} 

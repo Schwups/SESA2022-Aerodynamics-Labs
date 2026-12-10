@@ -101,7 +101,7 @@
 	The Wing and Plane Design module was then used to generate a 3d rectangular wing of NACA0020 cross-section, span of 1.11m and chord length of 0.4m to match the experimental model from the finite wing lab.
 	The 3d geometry and polar curves were then used for a sequential analysis to obtain lift curve slopes and drag polars for each Reynolds number.
 
-	All the data obtained using XFOIL and XFLR5 was then imported into Python for analysis and comparison with experimental data.
+	All the data obtained using XFOIL and XFLR5 was then imported into Python for analysis and comparison with experimental data~\cite{Github}.
 
 \subsection{Small-Scale Experiments}
 \label{sec:expmethods} 
@@ -177,7 +177,7 @@
 		\label{eq:CF}
 	\end{equation}
 
-	Finally, the free stream velocity values were non-dimensionalised into Reynolds numbers using Equation~\ref{eq:reynolds}, where $x$ is the plate length (m) and $\nu$ is the kinematic viscosity of air at ambient temperature and pressure, $1.5\times10^{-5} \text{m}^2\text{s}^{-1}$ at $20^\circ\text{C}$~\cite{properties_air}.
+	Finally, the free stream velocity values were non-dimensionalised into Reynolds numbers using Equation~\ref{eq:reynolds}, where $\nu$ is the kinematic viscosity of air at ambient temperature and pressure~\cite{properties_air}.
 
 	\begin{equation}
 		Re_x = \frac{Ux}{\nu}
@@ -215,6 +215,9 @@
 		\label{eq:induceddrag}
 	\end{equation}
 
+	\enlargethispage*{4\baselineskip}
+	{\looseness=1 All data was collected and processed using custom Python code~\cite{Github}.\par}
+
 \subsection{Finite Wing Experiment}
 	To obtain an experimental data set to evaluate the accuracy of the predictions from the CFD simulations and small scale tests, an experiment was performed in a large-scale wind tunnel using a half-span finite-wing model. 
 
@@ -225,7 +228,7 @@
 	This entire procedure was then repeated with a free stream velocity of 22.93 ms$^{-1}$ for an approximate Reynolds number of 600k.
 
 	Because of the vertical mounting of the wing model, the axes must be converted from the balance axes to geometric axes, with the Side force becoming the Normal force, and the Drag force being Tangential, and Angle of Attack being the inverted yaw angle.
-	These forces are then rotated to wind axes using Equation~\ref{eq:LDrotate}, similarly to the Aerofoil lab~\ref{sec:aflab}, and non-dimensionalised into force coefficients using Equation~\ref{eq:Coefficients}.
+	These forces are then rotated to wind axes using Equation~\ref{eq:LDrotate} and non-dimensionalised into force coefficients using Equation~\ref{eq:Coefficients}.
 
 	\begin{equation}
 		L = N\cos(\alpha)-T\sin(\alpha) \quad \text{and} \quad D = N\sin(\alpha)+T\cos(\alpha)
@@ -291,17 +294,16 @@
 
 	One major issue with this method of predicting the friction coefficient is that the data is all collected within the laminar flow region.
 	Under real flow conditions this is likely not a good assumption and leads to significantly underestimating the minimum drag experienced by the finite wing experiment.
-
 \label{sec:dragresults}
 	\begin{figure}[H]
-		\begin{minipage}[c]{0.48\textwidth}
+		\begin{minipage}[c]{0.43\textwidth}
 			\centering
 			\includegraphics[width=\linewidth]{../Out/CfVsRe.pdf}
 			\caption{\centering Plots of Experimental and Theoretical values of Skin Friction Coefficients}
 			\label{fig:Cf_Re}
 		\end{minipage}
 		\hfill
-		\begin{minipage}{0.48\textwidth}
+		\begin{minipage}{0.43\textwidth}
 			\centering
 			\includegraphics[width=\linewidth]{../Out/BLProfiles.pdf}
 			\caption{\centering Plots of Experimental Boundary Layer Profiles.}
@@ -314,7 +316,6 @@
 	It is immediately evident that the experimental values for the pressure drag are significantly higher than the values simulated by XFOIL, having an error of over 90\% at high $c_l$ values.
 	This is almost certainly caused by the lack of resolution in the discrete pressure taps on the model aerofoil, as previously discussed in Section~\ref{sec:liftresults}. 
 	As shown by Equation~\ref{eq:CNCT} in Section~\ref{sec:aflab}, the tangential force on the aerofoil is dependent on the slope of surface and the lack of pressure taps near the nose means that the pressure forces are underrepresented where the slope is the highest, causing the forward pull to be missed and the net tangential force to be incorrectly calculated.
-
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.38\linewidth]{../Out/2DDragPolar.pdf}
@@ -333,14 +334,14 @@
 	This difference in overall drag coefficient heavily effects the performance characteristics of the model, which can be observed in Figure~\ref{fig:GlideSlopes}, with the model predicting a maximum glide ratio that is about 3 times lower than observed in the finite wing test or predicted from the XFLR5 simulations.
 
 	\begin{figure}[H]
-		\begin{minipage}[c]{0.45\textwidth}
+		\begin{minipage}[c]{0.42\textwidth}
 			\centering
 			\includegraphics[width=\linewidth]{../Out/CLCD.pdf}
 			\caption{\centering Plots of Experimental and CFD Drag Polars}
 			\label{fig:CLCD}
 		\end{minipage}
 		\hfill
-		\begin{minipage}{0.45\textwidth}
+		\begin{minipage}{0.42\textwidth}
 			\centering
 			\includegraphics[width=\linewidth]{../Out/GlideSlopes.pdf}
 			\caption{\centering Plots of Experimental and CFD Glide Ratios}
@@ -357,7 +358,7 @@
 	These results show that this model provides good estimates of the lift produced by the aerofoil, however prediction of the drag forces and overall aerodynamic performance is inaccurate due to the discrepancies in pressure drag effects.
 
 	The main limitations of the data is the reliance on laminar flow experiments to predict skin friction drag, and limited resolution of the pressure taps on the surface of the aerofoil model.
-	Future tests should use test models with more pressure taps located near the nose of the aerofoil, along with boundary layer testing using rough surfaces or higher Reynolds numbers to better model the momentum thicknesses of turbulent flows.
+	Future tests should use models with more pressure taps located near the nose of the aerofoil, with boundary layer testing using rough surfaces or higher Reynolds numbers to better model the momentum thicknesses of turbulent flows.
 
 \bibliographystyle{unsrt}
 \bibliography{main_bib.bib}
